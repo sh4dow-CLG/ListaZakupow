@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:models="clr-namespace:ShoppingListApp.Models"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingListApp.Views.ShoppingListPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource PageColor}"
+             Title="Lista zakupów">
+    <Grid RowDefinitions="Auto,*">
+        <Border BackgroundColor="{StaticResource AccentColor}"
+                StrokeThickness="0"
+                Padding="20,16">
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  RowSpacing="8"
+                  ColumnSpacing="8"
+                  MaximumWidthRequest="880"
+                  HorizontalOptions="Fill">
+                <Button x:Name="ListTab"
+                        Text="Moja lista"
+                        Clicked="List_Clicked" />
+                <Button x:Name="StoreTab"
+                        Grid.Column="1"
+                        Text="Do sklepu"
+                        Clicked="Store_Clicked" />
+                <Button x:Name="RecipesTab"
+                        Grid.Row="1"
+                        Text="Przepisy"
+                        Clicked="Recipes_Clicked" />
+                <Button x:Name="SettingsTab"
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Text="Ustawienia"
+                        Clicked="Settings_Clicked" />
+            </Grid>
+        </Border>
+        <ScrollView x:Name="PageScroll"
+                    Grid.Row="1">
+            <VerticalStackLayout x:Name="PageContent"
+                                 Padding="20,24"
+                                 Spacing="24"
+                                 MaximumWidthRequest="880"
+                                 HorizontalOptions="Fill">
+                <VerticalStackLayout x:Name="ListPanel"
+                                     Spacing="20">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Lista zakupów"
+                               Style="{StaticResource Heading}"
+                               VerticalOptions="Center" />
+                        <Button x:Name="OpenProductButton"
+                                HorizontalOptions="Start"
+                                Text="Dodaj produkt"
+                                Style="{StaticResource PrimaryButton}"
+                                Clicked="OpenProduct_Clicked" />
+                    </VerticalStackLayout>
+                    <Label x:Name="EmptyList"
+                           Text="Lista jest pusta. Wybierz „Dodaj produkt”, aby rozpocząć." />
+                    <VerticalStackLayout x:Name="CategoryList"
+                                         Spacing="20" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout x:Name="ProductPanel"
+                                     IsVisible="False"
+                                     Spacing="20">
+                    <Label Text="Dodaj produkt"
+                           Style="{StaticResource Heading}" />
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Nazwa produktu"
+                               Style="{StaticResource FieldLabel}" />
+                        <Entry x:Name="ProductName"
+                               SemanticProperties.Description="Nazwa produktu"
+                               ReturnType="Next" />
+                    </VerticalStackLayout>
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="16">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Ilość"
+                                   Style="{StaticResource FieldLabel}" />
+                            <Entry x:Name="ProductQuantity"
+                                   Text="1"
+                                   Keyboard="Numeric"
+                                   SemanticProperties.Description="Ilość produktu" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="6">
+                            <Label Text="Jednostka"
+                                   Style="{StaticResource FieldLabel}" />
+                            <Entry x:Name="ProductUnit"
+                                   Text="szt."
+                                   SemanticProperties.Description="Jednostka, na przykład szt., kg lub l" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Kategoria"
+                               Style="{StaticResource FieldLabel}" />
+                        <Picker x:Name="ProductCategory"
+                                SemanticProperties.Description="Kategoria produktu" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Sklep (opcjonalnie)"
+                               Style="{StaticResource FieldLabel}" />
+                        <Picker x:Name="ProductStore"
+                                SemanticProperties.Description="Wybór sklepu" />
+                        <Label Text="Kategorie i sklepy dodasz w Ustawieniach."
+                               FontSize="14" />
+                    </VerticalStackLayout>
+                    <HorizontalStackLayout Spacing="8">
+                        <CheckBox x:Name="OptionalProduct"
+                                  SemanticProperties.Description="Ten produkt jest opcjonalny" />
+                        <Label Text="Produkt opcjonalny"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="12">
+                        <Button Text="Anuluj"
+                                Clicked="CancelProduct_Clicked" />
+                        <Button Grid.Column="1"
+                                Text="Dodaj do listy"
+                                Style="{StaticResource PrimaryButton}"
+                                Clicked="AddProduct_Clicked" />
+                    </Grid>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout x:Name="SettingsPanel"
+                                     IsVisible="False"
+                                     Spacing="24">
+                    <Label Text="Ustawienia"
+                           Style="{StaticResource Heading}" />
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Kategorie produktów"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               SemanticProperties.HeadingLevel="Level2" />
+                        <VerticalStackLayout x:Name="CategoryNames"
+                                             Spacing="8"
+                                             BindableLayout.EmptyView="Nie dodano jeszcze kategorii.">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:Category">
+                                    <Grid ColumnDefinitions="*,Auto"
+                                          ColumnSpacing="12">
+                                        <Label Text="{Binding Name}"
+                                               VerticalOptions="Center"
+                                               LineBreakMode="WordWrap" />
+                                        <Button Grid.Column="1"
+                                                Text="Usuń"
+                                                Style="{StaticResource DangerButton}"
+                                                SemanticProperties.Description="{Binding Name, StringFormat='Usuń kategorię {0}'}"
+                                                Clicked="DeleteCategory_Clicked" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                        <Label Text="Nazwa nowej kategorii"
+                               Style="{StaticResource FieldLabel}" />
+                        <Entry x:Name="CategoryName"
+                               SemanticProperties.Description="Nazwa nowej kategorii" />
+                        <Button Text="Dodaj kategorię"
+                                Style="{StaticResource PrimaryButton}"
+                                Clicked="AddCategory_Clicked"
+                                HorizontalOptions="Start" />
+                    </VerticalStackLayout>
+                    <BoxView HeightRequest="1"
+                             Color="{StaticResource OutlineColor}" />
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Sklepy"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               SemanticProperties.HeadingLevel="Level2" />
+                        <VerticalStackLayout x:Name="StoreNames"
+                                             Spacing="8"
+                                             BindableLayout.EmptyView="Nie dodano jeszcze sklepów.">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <Label Text="{Binding .}" />
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                        <Label Text="Nazwa nowego sklepu"
+                               Style="{StaticResource FieldLabel}" />
+                        <Entry x:Name="StoreName"
+                               SemanticProperties.Description="Nazwa nowego sklepu" />
+                        <Button Text="Dodaj sklep"
+                                Style="{StaticResource PrimaryButton}"
+                                Clicked="AddStore_Clicked"
+                                HorizontalOptions="Start" />
+                    </VerticalStackLayout>
+                    <BoxView HeightRequest="1"
+                             Color="{StaticResource OutlineColor}" />
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Plik listy zakupów"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               SemanticProperties.HeadingLevel="Level2" />
+                        <Label Text="Eksport zapisuje listę, przepisy i sklepy. Import zastępuje je danymi z pliku." />
+                        <Grid ColumnDefinitions="*,*"
+                              ColumnSpacing="12">
+                            <Button Text="Eksportuj"
+                                    Clicked="Export_Clicked" />
+                            <Button Grid.Column="1"
+                                    Text="Importuj"
+                                    Clicked="Import_Clicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout x:Name="ShoppingPanel"
+                                     IsVisible="False"
+                                     Spacing="20">
+                    <Label Text="Do sklepu"
+                           Style="{StaticResource Heading}" />
+                    <Label Text="Tylko niekupione produkty, bez podziału na grupy. Domyślna kolejność według kategorii." />
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="16">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Sklep"
+                                   Style="{StaticResource FieldLabel}" />
+                            <Picker x:Name="SelectedStore"
+                                    SelectedIndexChanged="FilterChanged"
+                                    SemanticProperties.Description="Filtruj produkty według sklepu" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="6">
+                            <Label Text="Sortuj według"
+                                   Style="{StaticResource FieldLabel}" />
+                            <Picker x:Name="Sorting"
+                                    SelectedIndexChanged="FilterChanged"
+                                    SemanticProperties.Description="Sortowanie produktów do kupienia">
+                                <Picker.Items>
+                                    <x:String>Kategoria</x:String>
+                                    <x:String>Nazwa</x:String>
+                                    <x:String>Ilość</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <VerticalStackLayout x:Name="ShoppingItems"
+                                         Spacing="8" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout x:Name="RecipesPanel"
+                                     IsVisible="False"
+                                     Spacing="20">
+                    <Label Text="Przepisy"
+                           Style="{StaticResource Heading}" />
+                    <Label Text="Dodaj składniki wybranego przepisu do listy zakupów." />
+                    <Button Text="Dodaj przepis"
+                            Style="{StaticResource PrimaryButton}"
+                            HorizontalOptions="Start"
+                            Clicked="OpenRecipeForm_Clicked" />
+                    <VerticalStackLayout x:Name="RecipeList"
+                                         Spacing="24">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:Recipe">
+                                <VerticalStackLayout Spacing="10">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="20"
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding Description}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label"
+                                                         Binding="{Binding Description}"
+                                                         Value="">
+                                                <Setter Property="IsVisible"
+                                                        Value="False" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                    <VerticalStackLayout Spacing="4"
+                                                         BindableLayout.ItemsSource="{Binding Ingredients}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="models:Ingredient">
+                                                <Label>
+                                                    <Label.FormattedText>
+                                                        <FormattedString>
+                                                            <Span Text="{Binding Name}" />
+                                                            <Span Text=" · " />
+                                                            <Span Text="{Binding Quantity}" />
+                                                            <Span Text=" " />
+                                                            <Span Text="{Binding Unit}" />
+                                                            <Span Text=" · " />
+                                                            <Span Text="{Binding Category}" />
+                                                        </FormattedString>
+                                                    </Label.FormattedText>
+                                                </Label>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                    <Button Text="Dodaj składniki do listy"
+                                            Style="{StaticResource PrimaryButton}"
+                                            HorizontalOptions="Start"
+                                            SemanticProperties.Description="{Binding Name, StringFormat='Dodaj składniki przepisu {0} do listy zakupów'}"
+                                            Clicked="AddIngredients_Clicked" />
+                                    <Button Text="Usuń przepis"
+                                            Style="{StaticResource DangerButton}"
+                                            HorizontalOptions="Start"
+                                            SemanticProperties.Description="{Binding Name, StringFormat='Usuń przepis {0}'}"
+                                            Clicked="DeleteRecipe_Clicked" />
+                                    <BoxView HeightRequest="1"
+                                             Margin="0,8,0,0"
+                                             Color="{StaticResource OutlineColor}" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

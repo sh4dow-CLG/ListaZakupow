@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ShoppingListApp.Models"
+             x:Class="ShoppingListApp.Views.ProductView"
+             x:DataType="models:Product">
+    <Border Padding="12"
+            Stroke="{StaticResource OutlineColor}"
+            StrokeShape="RoundRectangle 6"
+            BackgroundColor="{StaticResource SurfaceColor}">
+        <VerticalStackLayout Spacing="8">
+            <Grid ColumnDefinitions="Auto,*"
+                  ColumnSpacing="8">
+                <CheckBox x:Name="PurchasedCheckBox"
+                          CheckedChanged="Purchased_Changed"
+                          VerticalOptions="Start" />
+                <VerticalStackLayout Grid.Column="1"
+                                     Spacing="4"
+                                     VerticalOptions="Center">
+                    <Label x:Name="NameLabel"
+                           Text="{Binding Name}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           LineBreakMode="WordWrap" />
+                    <Label x:Name="DetailsLabel"
+                           FontSize="16"
+                           LineBreakMode="WordWrap" />
+                    <Label x:Name="OptionalLabel"
+                           Text="Opcjonalny"
+                           IsVisible="{Binding Optional}"
+                           FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Grid>
+            <Label Text="Ilość"
+                   FontSize="14"
+                   FontAttributes="Bold" />
+            <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto"
+                  ColumnSpacing="8">
+                <Button x:Name="DecreaseButton"
+                        Text="−"
+                        Clicked="Decrease_Clicked"
+                        WidthRequest="48" Padding="0" />
+                <Entry x:Name="QuantityEntry"
+                       BackgroundColor="{StaticResource PageColor}"
+                       Grid.Column="1"
+                       WidthRequest="88"
+                       Keyboard="Numeric"
+                       HorizontalTextAlignment="Center"
+                       Unfocused="Quantity_Unfocused"
+                       Completed="Quantity_Completed" />
+                <Button x:Name="IncreaseButton"
+                        Grid.Column="2"
+                        Text="+"
+                        Clicked="Increase_Clicked"
+                        WidthRequest="48" Padding="0" />
+                <Button x:Name="DeleteButton"
+                        Style="{StaticResource DangerButton}"
+                        Grid.Column="4"
+                        Text="Usuń"
+                        Clicked="Delete_Clicked" />
+            </Grid>
+        </VerticalStackLayout>
+    </Border>
+</ContentView>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ShoppingListApp.Models"
+             x:Class="ShoppingListApp.Views.RecipeFormPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource PageColor}"
+             Title="Nowy przepis">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,24"
+                             Spacing="20"
+                             MaximumWidthRequest="880"
+                             HorizontalOptions="Fill">
+            <Button Text="Wróć do przepisów"
+                    HorizontalOptions="Start"
+                    Clicked="Cancel_Clicked" />
+            <Label Text="Nowy przepis"
+                   Style="{StaticResource Heading}" />
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Nazwa przepisu"
+                       Style="{StaticResource FieldLabel}" />
+                <Entry x:Name="RecipeName"
+                       SemanticProperties.Description="Nazwa nowego przepisu" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Krótki opis (opcjonalnie)"
+                       Style="{StaticResource FieldLabel}" />
+                <Editor x:Name="RecipeDescription"
+                        AutoSize="TextChanges"
+                        MinimumHeightRequest="90"
+                        SemanticProperties.Description="Krótki opis przepisu" />
+            </VerticalStackLayout>
+            <Label Text="Składniki przepisu"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   SemanticProperties.HeadingLevel="Level2" />
+            <VerticalStackLayout x:Name="DraftIngredients"
+                                 Spacing="8"
+                                 BindableLayout.EmptyView="Nie dodano jeszcze składników.">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Ingredient">
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="4"
+                                                 VerticalOptions="Center">
+                                <Label Text="{Binding Name}"
+                                       FontAttributes="Bold" />
+                                <HorizontalStackLayout Spacing="6">
+                                    <Label Text="{Binding Quantity}" />
+                                    <Label Text="{Binding Unit}" />
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding Category}" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1"
+                                    Text="Usuń"
+                                    Style="{StaticResource DangerButton}"
+                                    VerticalOptions="Center"
+                                    SemanticProperties.Description="{Binding Name, StringFormat='Usuń składnik {0} z formularza'}"
+                                    Clicked="RemoveDraftIngredient_Clicked" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Nazwa składnika"
+                       Style="{StaticResource FieldLabel}" />
+                <Entry x:Name="IngredientName"
+                       SemanticProperties.Description="Nazwa składnika" />
+            </VerticalStackLayout>
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Ilość"
+                           Style="{StaticResource FieldLabel}" />
+                    <Entry x:Name="IngredientQuantity"
+                           Text="1"
+                           Keyboard="Numeric"
+                           SemanticProperties.Description="Ilość składnika" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1"
+                                     Spacing="6">
+                    <Label Text="Jednostka"
+                           Style="{StaticResource FieldLabel}" />
+                    <Entry x:Name="IngredientUnit"
+                           Text="szt."
+                           SemanticProperties.Description="Jednostka składnika" />
+                </VerticalStackLayout>
+            </Grid>
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Kategoria składnika"
+                       Style="{StaticResource FieldLabel}" />
+                <Picker x:Name="IngredientCategory"
+                        SemanticProperties.Description="Kategoria składnika" />
+            </VerticalStackLayout>
+            <Button Text="Dodaj składnik"
+                    Clicked="AddDraftIngredient_Clicked"
+                    HorizontalOptions="Start" />
+            <Button Text="Dodaj przepis"
+                    Style="{StaticResource PrimaryButton}"
+                    Clicked="AddRecipe_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+
